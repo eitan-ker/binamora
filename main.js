@@ -39,6 +39,11 @@ var BM_T = BM_HE ? {
     });
   }, { threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
+  // Navigating to a section (menu, anchor, deep link) shows everything at once: nothing waits on a reveal.
+  function showAll() { items.forEach(function (el) { el.classList.add('is-visible'); io.unobserve(el); }); }
+  if (location.hash) showAll();
+  window.addEventListener('hashchange', showAll);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) showAll(); });
 })();
 
 // Contact form — AJAX submit to FormSubmit (falls back to a normal POST without JS).
@@ -83,7 +88,7 @@ var BM_T = BM_HE ? {
     if (!email) { setError(fields.email, BM_T.emailRequired); firstBad = firstBad || fields.email; }
     else if (!EMAIL_RE.test(email)) { setError(fields.email, BM_T.emailInvalid); firstBad = firstBad || fields.email; }
     else setError(fields.email, '');
-    if (!message) { setError(fields.message, BM_T.messageRequired); firstBad = firstBad || fields.message; }
+    if (!message && fields.message.required) { setError(fields.message, BM_T.messageRequired); firstBad = firstBad || fields.message; }
     else setError(fields.message, '');
     if (firstBad) firstBad.focus();
     return !firstBad;
@@ -171,116 +176,66 @@ var BM_T = BM_HE ? {
   timer = setInterval(tick, 30000);
 })();
 
-// Scroll depth: hero parallax + cinematic reveal of the film still.
-// Skipped entirely for prefers-reduced-motion (page stays static).
+// Header menu: on small screens the links fold into a menu button (all destinations stay reachable).
+// Closes on link click, Escape (focus returns to the button), outside click, or when the screen widens.
 (function () {
-  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bg = document.querySelector('.hero__bg');
-  var content = document.querySelector('.hero__content');
-  var frame = document.querySelector('.film .video__frame');
-  if (!bg || !content) return;
-  document.documentElement.classList.add('bm-motion');
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var y = window.scrollY, vh = window.innerHeight;
-    if (y < vh * 1.2) {
-      bg.style.setProperty('--sy', (y * 0.35) + 'px');
-      content.style.setProperty('--cy', (y * 0.18) + 'px');
-      content.style.setProperty('--co', Math.max(0, 1 - y / (vh * 0.7)).toFixed(3));
-    }
-    if (frame) {
-      var top = frame.parentNode.getBoundingClientRect().top; // wrapper isn't transformed
-      frame.style.setProperty('--p', Math.min(1, Math.max(0, (vh - top) / (vh * 0.5))).toFixed(3));
-    }
+  var nav = document.getElementById('nav');
+  var btn = nav && nav.querySelector('.nav__toggle');
+  var menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+  if (!btn || !menu) return;
+  nav.classList.add('nav-js');
+  var wide = window.matchMedia('(min-width: 901px)');
+  function set(open, focusBtn) {
+    nav.classList.toggle('nav--open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && focusBtn) btn.focus();
   }
-  function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  if (window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('pointermove', function (e) {
-      bg.style.setProperty('--px', ((0.5 - e.clientX / window.innerWidth) * 24) + 'px');
-      bg.style.setProperty('--py', ((0.5 - e.clientY / window.innerHeight) * 16) + 'px');
-    }, { passive: true });
-  }
-  update();
+  set(false);
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+  });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('nav--open')) set(false, true); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('nav--open') && !nav.contains(e.target)) set(false); });
+  (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function () { set(false); });
 })();
 
-// Menu "camera dolly": the page tilts back into depth, jumps, and the target section flies in.
-// In-page anchors keep the hash, Back button and focus; other site pages get the exit move, then load.
-// prefers-reduced-motion (or no Web Animations support) gets a plain jump with the same hash/focus handling.
+// Natural Fear: "Watch" plays the film in place (privacy-enhanced YouTube embed, loaded only on click).
+// Without JS the same links open the film on YouTube.
 (function () {
-  var main = document.querySelector('main');
-  if (!main || !window.matchMedia) return;
-  var still = !main.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var small = window.matchMedia('(max-width: 600px)').matches;
-  var html = document.documentElement;
-  var depth = small ? { out: 'rotateX(6deg) translateZ(-160px)', inn: 'rotateX(-5deg) translateZ(-220px)', blur: 'brightness(.4)', t1: 300, t2: 450 }
-                    : { out: 'rotateX(12deg) translateZ(-420px)', inn: 'rotateX(-9deg) translateZ(-600px)', blur: 'blur(6px) brightness(.4)', t1: 380, t2: 560 };
-  var busy = false;
-
-  function centre() { main.style.transformOrigin = '50% ' + (window.scrollY + window.innerHeight / 2) + 'px'; }
-  function done(a) { return new Promise(function (r) { a.onfinish = r; a.oncancel = r; }); }
-  function reset() { main.getAnimations().forEach(function (a) { a.cancel(); }); main.style.opacity = ''; busy = false; }
-
-  function land(target) {
-    var prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    var hash = '#' + target.id;
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    target.scrollIntoView({ block: 'start' });
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    html.style.scrollBehavior = prev;
-  }
-
-  function dolly(target, url) {
-    if (still) { if (url) location.href = url; else land(target); return; }
-    busy = true;
-    centre();
-    var out = main.animate([{ transform: 'none', filter: 'none', opacity: 1 },
-      { transform: 'perspective(1200px) ' + depth.out, filter: depth.blur, opacity: .2 }],
-      { duration: depth.t1, easing: 'cubic-bezier(.55,0,.8,.2)', fill: 'forwards' });
-    done(out).then(function () {
-      if (url) { location.href = url; return; }
-      // Drop the exit transform before scrolling, or the target is measured on a shrunken page.
-      main.style.opacity = '0';
-      out.cancel();
-      land(target);
-      main.style.opacity = '';
-      centre();
-      window.dispatchEvent(new Event('scroll')); // let the hero/poster effects catch up
-      return done(main.animate([
-        { transform: 'perspective(1200px) ' + depth.inn, filter: depth.blur, opacity: 0 },
-        { transform: 'none', filter: 'none', opacity: 1 }],
-        { duration: depth.t2, easing: 'cubic-bezier(.15,.75,.3,1)' }));
-    }).then(function () { busy = false; });
-  }
-
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('.nav__links a, .nav__brand, .hero a[href^="#"]');
-    if (!a || busy || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target === '_blank' || a.classList.contains('lang-switch') || a.hasAttribute('hreflang')) return;
-    var href = a.getAttribute('href') || '';
-    if (href.charAt(0) === '#') {
-      var target = document.getElementById(href.slice(1));
-      if (!target) return;
-      e.preventDefault();
-      dolly(target);
-    } else if (a.origin === location.origin) {
-      e.preventDefault();
-      dolly(null, a.href);
+  var box = document.getElementById('film-player');
+  if (!box) return;
+  var id = box.getAttribute('data-yt'), title = box.getAttribute('data-title') || 'Video';
+  function play(e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var f = box.querySelector('iframe');
+    if (!f) {
+      f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&hl=' + (BM_HE ? 'he' : 'en');
+      f.title = title + ' (YouTube)';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.innerHTML = '';
+      box.appendChild(f);
+      box.classList.add('is-playing');
     }
-  });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
+    var r = box.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) box.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    f.focus({ preventScroll: true });
+  }
+  [].forEach.call(document.querySelectorAll('[data-film-play]'), function (a) { a.addEventListener('click', play); });
 })();
 
 // ---- Cursor FX (desktop only): Robot / Devil / None switch in the header ----
 // Desktop switch is currently disabled: no switch, regular cursor, no background (stored choice ignored).
 // Set DESKTOP_MODES_ENABLED = true here AND in assets/bg/bg.js to bring it back. Touch devices are unaffected.
 var DESKTOP_MODES_ENABLED = false;
+// Touch "character" switch + scroll rider: also off since the Nov 2026 redesign (it crowded the compact header).
+var TOUCH_MODES_ENABLED = false;
 // "Desktop" = a fine hovering pointer, or no touch support at all
 var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches ||
   (!window.matchMedia('(pointer:coarse)').matches && !navigator.maxTouchPoints && !('ontouchstart' in window));
@@ -388,6 +343,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
 (function () {
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) return; // desktop handled above
   if (BM_DESKTOP && !DESKTOP_MODES_ENABLED) return;                              // desktop modes disabled
+  if (!TOUCH_MODES_ENABLED) return;                                              // touch modes disabled
   var nav = document.querySelector('.nav');
   if (!nav) return;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -496,6 +452,15 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
 })();
 
 // ---- AI Tutor card promo video: click-to-play, native controls once started ----
+// Volume and mute are the visitor's: whatever they set is remembered and reused on resume / in the overlay.
+var BM_VOL = (function () {
+  var KEY = 'bm-video-volume';
+  function get() { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.v === 'number') return o; } catch (e) {} return null; }
+  return {
+    apply: function (v) { var o = get(); if (o) { v.volume = Math.min(1, Math.max(0, o.v)); v.muted = !!o.m; } },
+    track: function (v) { v.addEventListener('volumechange', function () { try { localStorage.setItem(KEY, JSON.stringify({ v: v.volume, m: v.muted })); } catch (e) {} }); }
+  };
+})();
 (function () {
   [].forEach.call(document.querySelectorAll('.card__video'), function (box) {
     var v = box.querySelector('video'), b = box.querySelector('.card__play');
@@ -528,10 +493,10 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     if (v.readyState >= 1) dur(); else v.addEventListener('loadedmetadata', dur);
     box.addEventListener('click', function () { if (box.classList.contains('is-playing')) return;
       box.classList.add('is-playing'); v.controls = true;
-      v.muted = false; v.volume = 1;   // never muted, full volume
+      BM_VOL.apply(v);   // the visitor's last volume / mute (default: the browser's own)
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
-    v.addEventListener('play', function () { v.muted = false; v.volume = 1; });   // any play (incl. native controls): sound on, max volume
+    BM_VOL.track(v);
     v.addEventListener('ended', function () { box.classList.remove('is-playing'); v.controls = false; v.load(); });
   });
   // Deep links: #tutor scrolls to the AI Tutor card (brief highlight); #tutor-video also opens the branded overlay player.
@@ -547,7 +512,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     if (h === '#tutor-video' && box) openPlayer(box);
   }
 
-  // ---- Overlay player (custom, branded). Never autoplays; every play is unmuted at volume 1. ----
+  // ---- Overlay player (custom, branded). Never autoplays; keeps the visitor's volume / mute. ----
   var ov = null;
   function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
   function openPlayer(box) {
@@ -584,7 +549,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     var v = q('.tvp__vid'), panel = q('.tvp__panel'), big = q('.tvp__big'), pp = q('.tvp__pp'), seek = q('.tvp__seek'), fill = q('.tvp__fill'), knob = q('.tvp__knob'), buf = q('.tvp__buf'),
         cur = q('.tvp__cur'), dur = q('.tvp__dur'), mute = q('.tvp__mute'), vol = q('.tvp__vol'), fs = q('.tvp__fs');
     v.poster = src.getAttribute('poster'); v.src = src.currentSrc || src.getAttribute('src');
-    v.muted = false; v.volume = 1;
+    v.volume = src.volume; v.muted = src.muted; BM_VOL.apply(v); BM_VOL.track(v);
     var prevFocus = document.activeElement, hideT = 0;
     function toggle() { if (v.paused || v.ended) v.play().catch(function () {}); else v.pause(); }
     function sync() {
@@ -608,7 +573,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     }
     function show() { ov.classList.remove('is-idle'); clearTimeout(hideT); }
     function poke() { show(); if (!v.paused) hideT = setTimeout(function () { ov.classList.add('is-idle'); }, 2600); }
-    v.addEventListener('play', function () { v.muted = false; v.volume = 1; ov.classList.add('is-started'); volUI(); sync(); });
+    v.addEventListener('play', function () { ov.classList.add('is-started'); volUI(); sync(); });
     v.addEventListener('pause', sync); v.addEventListener('ended', sync);
     v.addEventListener('timeupdate', prog); v.addEventListener('progress', prog);
     v.addEventListener('loadedmetadata', meta); if (v.readyState >= 1) meta();

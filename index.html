@@ -6,7 +6,7 @@
   <title>BinaMora | Ideas built with AI</title>
   <meta name="description" content="BinaMora by Eitan Ker: AI films and software. Watch NATURAL FEAR, an AI short film, and explore AI Tutor and other AI projects.">
   <meta name="author" content="Eitan Ker">
-  <meta name="theme-color" content="#141312">
+  <meta name="theme-color" content="#111218">
   <link rel="canonical" href="https://binamora.com/">
   <link rel="alternate" hreflang="en" href="https://binamora.com/">
   <link rel="alternate" hreflang="he" href="https://binamora.com/he/">
@@ -154,193 +154,148 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet">
   <!-- Logo script face, subset to the four letters it draws -->
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=mora&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="assets/bg/bg.css">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#film">Skip to film</a>
 
   <header class="nav" id="nav">
-    <!-- BinaMora logo (lockup "Layers · Dancing Script", reversed for dark backgrounds). Scales with --bm (1px = size 100). -->
     <a class="nav__brand" href="#top" aria-label="BinaMora home"><span class="bm-logo bm-logo--nav"><span class="bm-logo__mark" aria-hidden="true" style="display:inline-flex;align-items:baseline;font-family:'Space Grotesk',sans-serif;line-height:1;font-size:calc(var(--bm)*100);color:#f3f2f2"><span style="position:relative;z-index:1;flex:none;width:calc(var(--bm)*50);height:calc(var(--bm)*114.4);margin-right:calc(var(--bm)*7)"><span style="position:absolute;left:calc(var(--bm)*-2.5);bottom:calc(var(--bm)*2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#edbb00"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #edbb00;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#d6006c"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #d6006c;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*2.5);bottom:calc(var(--bm)*-2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#0088b0"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #0088b0;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*19.5);bottom:calc(var(--bm)*51.76);font-size:calc(var(--bm)*60);font-weight:500;letter-spacing:-0.02em;line-height:1">na</span><span style="position:absolute;left:calc(var(--bm)*-4.25);bottom:calc(var(--bm)*100.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#edbb00;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*-1.75);bottom:calc(var(--bm)*98.4);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#d6006c;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*0.75);bottom:calc(var(--bm)*95.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#0088b0;mix-blend-mode:screen"></span></span><span style="position:relative;display:inline-block;flex:none;width:0;height:calc(var(--bm)*50);z-index:0"><span style="position:absolute;left:calc(var(--bm)*-36);bottom:calc(var(--bm)*-0.4);width:calc(var(--bm)*42);height:calc(var(--bm)*30);border-bottom:calc(var(--bm)*9.375) solid #f3f2f2;border-right:calc(var(--bm)*9.375) solid #f3f2f2;border-radius:0 0 calc(var(--bm)*42) 0 / 0 0 calc(var(--bm)*30) 0;box-sizing:border-box;transform:skewX(-14deg);transform-origin:bottom left"></span></span><span style="font-family:'Dancing Script', cursive;font-size:calc(var(--bm)*110);font-weight:700;line-height:1;color:#f3f2f2;margin-left:calc(var(--bm)*2);position:relative;z-index:0;letter-spacing:0">mora</span></span></span></a>
-    <nav class="nav__links" aria-label="Main">
+    <nav class="nav__links" id="site-menu" aria-label="Main">
       <a href="#film">Film</a>
-      <a href="#coming-soon">Coming Soon</a>
-      <a href="#projects">Projects</a>
-      <a href="tutor/">AI Tutor</a>
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="lang-switch" href="/he/" hreflang="he" lang="he" aria-label="עבור לעברית"><svg class="lang-switch__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>עברית</a>
     </nav>
+    <a class="lang-switch" href="/he/" hreflang="he" lang="he" aria-label="עבור לעברית"><svg class="lang-switch__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>עברית</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="nav__toggle-icon" aria-hidden="true"><span></span></span><span class="nav__toggle-txt">Menu</span></button>
   </header>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__vignette" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
-      <div class="hero__content">
-        <h1 class="wordmark reveal"><span class="visually-hidden">BinaMora | AI films and software by Eitan Ker</span><span class="bm-logo bm-logo--hero"><span class="bm-logo__mark" aria-hidden="true" style="display:inline-flex;align-items:baseline;font-family:'Space Grotesk',sans-serif;line-height:1;font-size:calc(var(--bm)*100);color:#f3f2f2"><span style="position:relative;z-index:1;flex:none;width:calc(var(--bm)*50);height:calc(var(--bm)*114.4);margin-right:calc(var(--bm)*7)"><span style="position:absolute;left:calc(var(--bm)*-2.5);bottom:calc(var(--bm)*2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#edbb00"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #edbb00;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#d6006c"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #d6006c;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*2.5);bottom:calc(var(--bm)*-2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#0088b0"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #0088b0;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*19.5);bottom:calc(var(--bm)*51.76);font-size:calc(var(--bm)*60);font-weight:500;letter-spacing:-0.02em;line-height:1">na</span><span style="position:absolute;left:calc(var(--bm)*-4.25);bottom:calc(var(--bm)*100.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#edbb00;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*-1.75);bottom:calc(var(--bm)*98.4);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#d6006c;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*0.75);bottom:calc(var(--bm)*95.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#0088b0;mix-blend-mode:screen"></span></span><span style="position:relative;display:inline-block;flex:none;width:0;height:calc(var(--bm)*50);z-index:0"><span style="position:absolute;left:calc(var(--bm)*-36);bottom:calc(var(--bm)*-0.4);width:calc(var(--bm)*42);height:calc(var(--bm)*30);border-bottom:calc(var(--bm)*9.375) solid #f3f2f2;border-right:calc(var(--bm)*9.375) solid #f3f2f2;border-radius:0 0 calc(var(--bm)*42) 0 / 0 0 calc(var(--bm)*30) 0;box-sizing:border-box;transform:skewX(-14deg);transform-origin:bottom left"></span></span><span style="font-family:'Dancing Script', cursive;font-size:calc(var(--bm)*110);font-weight:700;line-height:1;color:#f3f2f2;margin-left:calc(var(--bm)*2);position:relative;z-index:0;letter-spacing:0">mora</span></span></span></h1>
-        <p class="eyebrow hero__tagline reveal">Ideas built with AI</p>
-        <div class="rule reveal" aria-hidden="true"></div>
-        <a class="btn btn--ghost reveal" href="#film">Watch Natural Fear</a>
-      </div>
-      <a class="scroll-cue" href="#film" aria-label="Scroll to featured film"><span></span></a>
-    </section>
-
-    <!-- ============ FEATURED FILM ============ -->
-    <section class="section film" id="film">
-      <div class="container">
-        <p class="eyebrow reveal">Featured AI Film</p>
-        <h2 class="film__title reveal">NATURAL FEAR</h2>
-        <p class="film__meta reveal">An AI short film by Eitan Ker</p>
-
-        <div class="video reveal">
-          <a class="video__frame video__poster" href="https://higgsfield.ai/@heytank/projects/natural-fear" target="_blank" rel="noopener" aria-label="Watch NATURAL FEAR on Higgsfield">
-            <img src="assets/natural-fear-alien.webp" alt="Still from NATURAL FEAR, a short film by Eitan Ker" width="1133" height="638" loading="lazy">
-            <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
+    <!-- ============ HERO: NATURAL FEAR + who makes the work ============ -->
+    <section class="hero" id="film" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <p class="hero__brand"><span class="visually-hidden">BinaMora</span><span class="bm-logo bm-logo--hero"><span class="bm-logo__mark" aria-hidden="true" style="display:inline-flex;align-items:baseline;font-family:'Space Grotesk',sans-serif;line-height:1;font-size:calc(var(--bm)*100);color:#f3f2f2"><span style="position:relative;z-index:1;flex:none;width:calc(var(--bm)*50);height:calc(var(--bm)*114.4);margin-right:calc(var(--bm)*7)"><span style="position:absolute;left:calc(var(--bm)*-2.5);bottom:calc(var(--bm)*2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#edbb00"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #edbb00;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#d6006c"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #d6006c;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*2.5);bottom:calc(var(--bm)*-2.5);width:calc(var(--bm)*50);height:calc(var(--bm)*90.4);mix-blend-mode:screen"><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*12.5);height:calc(var(--bm)*90.4);background:#0088b0"></span><span style="position:absolute;left:0;bottom:0;width:calc(var(--bm)*50);height:calc(var(--bm)*50);border:calc(var(--bm)*12.5) solid #0088b0;border-radius:50%;box-sizing:border-box;background:transparent"></span></span><span style="position:absolute;left:calc(var(--bm)*19.5);bottom:calc(var(--bm)*51.76);font-size:calc(var(--bm)*60);font-weight:500;letter-spacing:-0.02em;line-height:1">na</span><span style="position:absolute;left:calc(var(--bm)*-4.25);bottom:calc(var(--bm)*100.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#edbb00;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*-1.75);bottom:calc(var(--bm)*98.4);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#d6006c;mix-blend-mode:screen"></span><span style="position:absolute;left:calc(var(--bm)*0.75);bottom:calc(var(--bm)*95.9);width:calc(var(--bm)*16);height:calc(var(--bm)*16);border-radius:50%;background:#0088b0;mix-blend-mode:screen"></span></span><span style="position:relative;display:inline-block;flex:none;width:0;height:calc(var(--bm)*50);z-index:0"><span style="position:absolute;left:calc(var(--bm)*-36);bottom:calc(var(--bm)*-0.4);width:calc(var(--bm)*42);height:calc(var(--bm)*30);border-bottom:calc(var(--bm)*9.375) solid #f3f2f2;border-right:calc(var(--bm)*9.375) solid #f3f2f2;border-radius:0 0 calc(var(--bm)*42) 0 / 0 0 calc(var(--bm)*30) 0;box-sizing:border-box;transform:skewX(-14deg);transform-origin:bottom left"></span></span><span style="font-family:'Dancing Script', cursive;font-size:calc(var(--bm)*110);font-weight:700;line-height:1;color:#f3f2f2;margin-left:calc(var(--bm)*2);position:relative;z-index:0;letter-spacing:0">mora</span></span></span></p>
+        <h1 class="hero__title" id="hero-title">AI films and software by <span class="hero__name">Eitan Ker</span></h1>
+        <div class="hero__text">
+          <p class="hero__kicker">Featured film</p>
+          <p class="hero__film"><strong>NATURAL FEAR</strong> — An AI short film. Around a secret round table, the Devil, the Reaper, an alien, an AI machine and a man debate how to bring humanity to its knees.</p>
         </div>
-        <div class="film__actions reveal">
-          <a class="btn btn--solid" href="https://higgsfield.ai/@heytank/projects/natural-fear" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Watch on Higgsfield
-          </a>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="https://www.youtube.com/watch?v=sox4ZaUPzsg" data-film-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch Natural Fear</a>
+          <a class="link-quiet" href="#projects">Explore projects <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="container film__actions contact__inner">
-          <p class="project__desc reveal">NATURAL FEAR is an AI short film by Eitan Ker, made with Higgsfield. Around a secret round table, the Devil, the Reaper, an alien, an AI machine and a man debate how to bring humanity to its knees. You can watch the film on <a href="https://higgsfield.ai/@heytank/projects/natural-fear" target="_blank" rel="noopener">Higgsfield</a> or on <a href="https://www.youtube.com/watch?v=sox4ZaUPzsg" target="_blank" rel="noopener">YouTube</a>.</p>
-          <p class="project__desc reveal">Curious how to make a film with AI? NATURAL FEAR is one worked example. Eitan Ker made it with Higgsfield, a platform for AI video creation, and the finished film is a good way to see what AI filmmaking can look like in practice.</p>
-          <p class="project__desc reveal">BinaMora is the studio and site of Eitan Ker, an engineer turned filmmaker. Here he makes AI films such as NATURAL FEAR and builds AI software, including AI agents like Travel Assistant and AI Tutor, an AI tutoring project for university students.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ COMING SOON / FILMS GRID ============ -->
-    <section class="section soon" id="coming-soon">
-      <div class="container">
-        <p class="eyebrow reveal">Coming Soon</p>
-        <h2 class="section__title reveal">More films and projects are on the way.</h2>
-
-        <!--
-          FILMS GRID
-          To add a film, copy one <article class="card"> block below and edit it.
-          - Released film: use class="card", set the thumbnail URL
-            (a local still in assets/, e.g. assets/film-still.webp), title, line and link.
-          - Placeholder: use class="card card--placeholder" (no image needed).
-          The grid automatically reflows (1 column on mobile, up to 3 on desktop).
-        -->
-        <div class="films-grid">
-
-
-          <!-- Project card: AI TUTOR -->
-          <article class="card card--project card--video reveal" id="tutor">
-            <div class="card__media card__video" id="tutor-video">
-              <video class="card__vid" src="assets/video/tutor-promo-en.mp4" poster="assets/video/tutor-promo-en-poster.webp?v=2" preload="metadata" playsinline width="1920" height="1080" aria-label="AI Tutor"></video>
-              <button class="card__copy" type="button" aria-label="Copy link to the video" data-done="Copied ✓"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="card__copy-txt">Copy link</span></button>
-              <button class="card__play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            </div>
-            <a class="card__link" href="tutor/">
-              <div class="card__body">
-                <h3 class="card__title card__title--icon"><img class="card__icon" src="assets/icons/ai-tutor-bot.svg" alt="" aria-hidden="true" width="15" height="20"><span>AI Tutor</span></h3>
-                <p class="card__line">Project in progress</p>
-                <p class="card__desc">Your personal study companion: upload your lecture slides, get a researched, narrated lecture, and work through problem sets with every answer double-checked.</p>
-                <span class="card__cta">Learn more <span aria-hidden="true">&rarr;</span></span>
-              </div>
+        <p class="hero__alt"><a href="https://higgsfield.ai/@heytank/projects/natural-fear" target="_blank" rel="noopener">Watch on Higgsfield <span aria-hidden="true">↗</span></a> <a href="https://www.youtube.com/watch?v=sox4ZaUPzsg" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+        <figure class="hero__media">
+          <div class="film-player" id="film-player" data-yt="sox4ZaUPzsg" data-title="NATURAL FEAR">
+            <a class="film-player__poster" href="https://www.youtube.com/watch?v=sox4ZaUPzsg" data-film-play aria-label="Play NATURAL FEAR here (YouTube player)">
+              <img src="assets/natural-fear-alien.webp" alt="Still from NATURAL FEAR, an AI short film by Eitan Ker" width="1133" height="638" fetchpriority="high">
+              <span class="film-player__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
-          </article>
-
-          <!-- Placeholder card: STEALTH PROJECT -->
-          <article class="card card--placeholder card--stealth reveal">
-            <div class="card__media">
-              <svg class="card__stealth" viewBox="0 0 200 60" aria-hidden="true"><path d="M100 4 L196 48 L178 52 L160 44 L142 52 L124 44 L100 54 L76 44 L58 52 L40 44 L22 52 L4 48 Z"/></svg>
-              <span>Classified</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Stealth Project</h3>
-              <p class="card__line">Classified</p>
-              <p class="card__desc">Details under wraps.</p>
-              <p class="card__foot">Coming soon</p>
-            </div>
-          </article>
-
-          <!-- ADD NEW FILM CARDS ABOVE THIS LINE -->
-        </div>
+          </div>
+          <figcaption class="hero__caption"><span>NATURAL FEAR · An AI short film by Eitan Ker</span><span class="hero__caption-src">Plays here via YouTube</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============ EARLIER PROJECTS ============ -->
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section work" id="projects" aria-labelledby="work-title">
       <div class="container">
-        <p class="eyebrow reveal">AI Software</p>
-        <h2 class="section__title reveal" id="projects-title">Earlier Projects</h2>
+        <div class="section-head">
+          <p class="kicker">Projects</p>
+          <h2 class="section-title" id="work-title">Selected Work</h2>
+        </div>
 
-        <div class="projects-grid">
+        <!-- Lead project: AI TUTOR (the preview video plays inline; #tutor-video opens the overlay player) -->
+        <article class="feature card--video" id="tutor" aria-labelledby="tutor-title">
+          <div class="feature__media card__media card__video" id="tutor-video">
+            <video class="card__vid" src="assets/video/tutor-promo-en.mp4" poster="assets/video/tutor-promo-en-poster.webp?v=2" preload="metadata" playsinline width="1920" height="1080" aria-label="AI Tutor"></video>
+            <button class="card__copy" type="button" aria-label="Copy link to the video" data-done="Copied ✓"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="card__copy-txt">Copy link</span></button>
+            <button class="card__play" type="button" aria-label="Play the AI Tutor preview video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <div class="feature__body">
+            <p class="work-item__meta">Featured · Project in progress</p>
+            <h3 class="feature__title" id="tutor-title"><img class="feature__icon" src="assets/icons/ai-tutor-bot.svg" alt="" width="15" height="20">AI Tutor</h3>
+            <p class="feature__text">Your personal study companion: upload your lecture slides, get a researched, narrated lecture, and work through problem sets with every answer double-checked.</p>
+            <p class="feature__note">AI Tutor is in active development and not open to the public yet.</p>
+            <div class="feature__actions">
+              <a class="btn btn--solid" href="tutor/">Explore AI Tutor</a>
+              <a class="link-quiet" href="tutor/#access">Request early access <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
 
-          <!-- Project: PARKING DETECTOR -->
-          <article class="card project reveal">
-            <a class="card__link" href="https://github.com/eitan-ker/Parking-Detector" target="_blank" rel="noopener">
-              <div class="project__media project__media--parking">
-                <img src="assets/projects/parking-detector-feed.webp" alt="Parking Detector camera feed: occupied parking spots boxed in red by the YOLOv5 model, free spots boxed in green" width="960" height="600" loading="lazy">
-              </div>
-              <div class="card__body project__body">
-                <p class="project__tag">AI · Computer Vision · 2023</p>
-                <h3 class="card__title">Parking Detector</h3>
-                <p class="project__desc">An early computer-vision project. A Python application watches a live IP-camera feed of a parking lot and reports, in real time, which spots are taken and how many are free. A pretrained YOLOv5 model detects parked cars, and a Flask web app serves the annotated stream and the free-space count, with spot data stored in MongoDB.</p>
-                <ul class="project__points">
+        <div class="work-grid">
+          <article class="work-item">
+            <div class="work-item__media work-item__media--parking">
+              <img src="assets/projects/parking-detector-feed.webp" alt="Parking Detector camera feed: occupied parking spots boxed in red by the YOLOv5 model, free spots boxed in green" width="960" height="600" loading="lazy">
+            </div>
+            <p class="work-item__meta">AI · Computer Vision · 2023</p>
+            <h3 class="work-item__title">Parking Detector</h3>
+            <p class="work-item__outcome">A Python app that watches a live IP-camera feed of a parking lot and reports, in real time, which spots are taken and how many are free.</p>
+            <ul class="work-item__chips" aria-label="Tech stack">
+              <li>Python</li><li>YOLOv5</li><li>PyTorch</li><li>OpenCV</li><li>Flask</li><li>MongoDB</li>
+            </ul>
+            <details class="work-item__details">
+              <summary>Technical details</summary>
+              <p>An early computer-vision project. A Python application watches a live IP-camera feed of a parking lot and reports, in real time, which spots are taken and how many are free. A pretrained YOLOv5 model detects parked cars, and a Flask web app serves the annotated stream and the free-space count, with spot data stored in MongoDB.</p>
+              <ul class="project__points">
                   <li>Parking positions are learned, not hand-drawn: OpenCV background subtraction and an object tracker record where each car stops inside a marked area.</li>
                   <li>Free spots are chosen by solving a maximum independent set of non-overlapping positions with dynamic programming.</li>
                   <li>Detection and position learning run on separate threads alongside the web server.</li>
                 </ul>
-                <ul class="project__chips" aria-label="Tech stack">
-                  <li>Python</li><li>YOLOv5</li><li>PyTorch</li><li>OpenCV</li><li>Flask</li><li>MongoDB</li>
-                </ul>
-                <span class="project__cta">View on GitHub <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
+            </details>
+            <a class="work-link" href="https://github.com/eitan-ker/Parking-Detector" target="_blank" rel="noopener">View Parking Detector on GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
-          <!-- Project: TRAVEL ASSISTANT -->
-          <article class="card project reveal">
-            <a class="card__link" href="https://github.com/eitan-ker/travel-assistant" target="_blank" rel="noopener">
-              <div class="project__media project__media--travel">
-                <img src="assets/projects/travel-assistant.webp" alt="Travel Assistant chat interface showing a traveler profile, an Iceland trip answer, data-source tags and supervisor PASS badges" width="1200" height="600" loading="lazy">
-              </div>
-              <div class="card__body project__body">
-                <p class="project__tag">AI Engineering · 2026</p>
-                <h3 class="card__title">Travel Assistant</h3>
-                <p class="project__desc">A travel planner built on Claude as a multi-agent pipeline rather than a single prompt. A travel agent with 10 tools chooses between live APIs (OpenWeatherMap, RestCountries, OpenTripMap, Frankfurter), web search and a local knowledge base, while three supervisor agents check the request, the fetched data and the final answer.</p>
-                <ul class="project__points">
+          <article class="work-item">
+            <div class="work-item__media work-item__media--travel">
+              <img src="assets/projects/travel-assistant.webp" alt="Travel Assistant chat interface showing a traveler profile, an Iceland trip answer, data-source tags and supervisor PASS badges" width="1200" height="600" loading="lazy">
+            </div>
+            <p class="work-item__meta">AI Engineering · 2026</p>
+            <h3 class="work-item__title">Travel Assistant</h3>
+            <p class="work-item__outcome">A travel planner built on Claude as a multi-agent pipeline: a travel agent with 10 tools picks between live APIs, web search and a local knowledge base, while three supervisor agents check the request, the fetched data and the final answer.</p>
+            <ul class="work-item__chips" aria-label="Tech stack">
+              <li>Claude API</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li><li>Voyage AI</li>
+            </ul>
+            <details class="work-item__details">
+              <summary>Technical details</summary>
+              <p>A travel planner built on Claude as a multi-agent pipeline rather than a single prompt. A travel agent with 10 tools chooses between live APIs (OpenWeatherMap, RestCountries, OpenTripMap, Frankfurter), web search and a local knowledge base, while three supervisor agents check the request, the fetched data and the final answer.</p>
+              <ul class="project__points">
                   <li>Supervisors return PASS, REFINE or CLARIFY; on CLARIFY the pipeline stops and asks the user (e.g. which Paris) before any tool runs.</li>
                   <li>Context is managed explicitly: a traveler profile is extracted from every message, tool results are cached per session, and long histories are compacted into a structured summary.</li>
                   <li>RAG over 322 WikiVoyage and Wikipedia documents embedded with Voyage AI; tool calls run in parallel.</li>
                 </ul>
-                <ul class="project__chips" aria-label="Tech stack">
-                  <li>Claude API</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li><li>Voyage AI</li>
-                </ul>
-                <span class="project__cta">View on GitHub <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
+            </details>
+            <a class="work-link" href="https://github.com/eitan-ker/travel-assistant" target="_blank" rel="noopener">View Travel Assistant on GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
         </div>
+
+        <p class="work__upcoming" id="coming-soon"><strong>Upcoming</strong> <span>A stealth project is in the works. Details under wraps.</span></p>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
-        <p class="eyebrow reveal">Get in Touch</p>
-        <h2 class="section__title contact__title reveal" id="contact-title">Contact</h2>
-        <p class="contact__lede reveal">Drop us a line.</p>
+    <!-- ============ ABOUT + CONTACT ============ -->
+    <section class="section about-contact" aria-label="About">
+      <div class="container about-contact__grid">
+        <div class="about" id="about">
+          <p class="kicker">The studio</p>
+          <h2 class="section-title">About BinaMora</h2>
+          <p>BinaMora is the studio and site of Eitan Ker, an engineer turned filmmaker. Here he makes AI films such as NATURAL FEAR and builds AI software, including AI agents like Travel Assistant and AI Tutor, an AI tutoring project for university students.</p>
+          <p>NATURAL FEAR is an AI short film by Eitan Ker, made with Higgsfield. Around a secret round table, the Devil, the Reaper, an alien, an AI machine and a man debate how to bring humanity to its knees. Watch it at the top of this page, or <a href="https://higgsfield.ai/@heytank/projects/natural-fear" target="_blank" rel="noopener">on Higgsfield&nbsp;↗</a> and <a href="https://www.youtube.com/watch?v=sox4ZaUPzsg" target="_blank" rel="noopener">on YouTube&nbsp;↗</a>.</p>
+          <p>Curious how to make a film with AI? NATURAL FEAR is one worked example. Eitan Ker made it with Higgsfield, a platform for AI video creation, and the finished film is a good way to see what AI filmmaking can look like in practice.</p>
+        </div>
+        <div class="contact" id="contact">
+          <p class="kicker">Contact</p>
+          <h2 class="section-title" id="contact-title">Work with Eitan</h2>
+          <p class="contact__lede">Eitan is open to film and software collaborations. Tell him what you have in mind.</p>
+
 
         <!--
           Contact form — delivered by FormSubmit (https://formsubmit.co) to eizzker@gmail.com.
           With JS: main.js posts JSON to the AJAX endpoint and shows an inline status message.
           Without JS: the browser does a normal POST to the action URL below.
         -->
-        <form class="contact-form reveal" id="contact-form"
+        <form class="contact-form" id="contact-form"
               action="https://formsubmit.co/eizzker@gmail.com" method="POST"
               data-ajax="https://formsubmit.co/ajax/eizzker@gmail.com" novalidate>
           <input type="hidden" name="_subject" value="[BINAMORA] - New message from binamora.com">
@@ -375,12 +330,13 @@
           </div>
 
           <div class="contact-form__actions">
-            <button type="submit" class="btn btn--solid contact-form__submit">Send Message</button>
+            <button type="submit" class="btn btn--solid contact-form__submit">Send message</button>
             <p class="contact-form__note"><span aria-hidden="true">*</span> Required</p>
           </div>
 
           <p class="contact-form__status" id="cf-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
         </form>
+        </div>
       </div>
     </section>
   </main>
@@ -390,8 +346,7 @@
     <p class="footer__copy">© 2026 BinaMora · Eitan Ker (Kerzhner)</p>
   </footer>
 
-  <script src="main.js?v=7" defer></script>
-  <script src="assets/bg/bg.js?v=7" defer></script>
+  <script src="main.js?v=8" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "05b15c5d7b0f4cefab8ba37933cc589b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
