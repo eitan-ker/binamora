@@ -6,7 +6,7 @@ var BM_T = BM_HE ? {
   emailInvalid: 'נא להזין כתובת אימייל תקינה.',
   messageRequired: 'נא למלא שדה זה.',
   sending: 'שולח…',
-  success: 'תודה — ההודעה נשלחה. נחזור אליכם בקרוב.',
+  success: 'תודה — ההודעה נשלחה. אחזור אליכם בקרוב.',
   error: 'מצטערים, משהו השתבש וההודעה לא נשלחה. נסו שוב בעוד רגע.',
   voteOpen: 'הצבעת בחירת הקהל פתוחה',
   voteNow: 'הצביעו עכשיו'
@@ -15,7 +15,7 @@ var BM_T = BM_HE ? {
   emailInvalid: 'Please enter a valid email address.',
   messageRequired: 'Please write a message.',
   sending: 'Sending…',
-  success: 'Thank you — your message has been sent. We’ll be in touch soon.',
+  success: 'Thank you — your message has been sent. I’ll be in touch soon.',
   error: 'Sorry, something went wrong and your message wasn’t sent. Please try again in a moment.',
   voteOpen: 'Audience Choice voting is open',
   voteNow: 'VOTE NOW'
