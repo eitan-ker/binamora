@@ -231,11 +231,10 @@ var BM_T = BM_HE ? {
 })();
 
 // ---- Cursor FX (desktop only): Robot / Devil / None switch in the header ----
-// Desktop switch is currently disabled: no switch, regular cursor, no background (stored choice ignored).
-// Set DESKTOP_MODES_ENABLED = true here AND in assets/bg/bg.js to bring it back. Touch devices are unaffected.
-var DESKTOP_MODES_ENABLED = false;
-// Touch "character" switch + scroll rider: also off since the Nov 2026 redesign (it crowded the compact header).
-var TOUCH_MODES_ENABLED = false;
+// Keep this in sync with DESKTOP_MODES_ENABLED in assets/bg/bg.js.
+var DESKTOP_MODES_ENABLED = true;
+// Touch switch lives inside the mobile menu (not the compact header bar) so the hamburger stays clear.
+var TOUCH_MODES_ENABLED = true;
 // "Desktop" = a fine hovering pointer, or no touch support at all
 var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches ||
   (!window.matchMedia('(pointer:coarse)').matches && !navigator.maxTouchPoints && !('ontouchstart' in window));
@@ -283,6 +282,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     [].forEach.call(sw.children, function (b) { b.setAttribute('aria-checked', b.dataset.mode === m); });
   }
   set(mode);
+  sprite.classList.add('cfx-hide'); // stay hidden until the pointer actually moves (otherwise it sits on the logo)
   var TEXTY = 'input, textarea, select, [contenteditable="true"]';
   document.addEventListener('mousemove', function (e) {
     x = e.clientX; y = e.clientY;
@@ -358,38 +358,59 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
   if (!ART[mode]) mode = 'none';
   html.classList.add('cfx-touch');
 
-  // Compact header control: one round button that opens a small menu
+  // Character switch. On the compact mobile menu it lives in the drawer so the header stays clear.
+  // The edge rider and tap-to-shoot stay on the legacy header-button path only — they sat on the film still.
   var wrap = document.createElement('div'); wrap.className = 'cfx-m';
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'cfx-m__btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', L.label);
+  var openPop = function () {};
+  var set;
   var sw = document.createElement('div');
   sw.className = 'cfx-switch'; sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', L.label);
   ['robot', 'devil', 'none'].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'cfx-switch__opt'; b.dataset.mode = m; b.setAttribute('role', 'radio');
     b.innerHTML = '<span class="cfx-switch__ico">' + (ART[m] ? '<img src="' + ART[m].idle + '" alt="">' : OFF) + '</span><span>' + L[m] + '</span>';
-    b.addEventListener('click', function () { set(m); open(false); });
+    b.addEventListener('click', function () { set(m); openPop(false); });
     sw.appendChild(b);
   });
-  wrap.appendChild(btn); wrap.appendChild(sw); nav.appendChild(wrap);
-  function open(o) { wrap.classList.toggle('cfx-m--open', o); btn.setAttribute('aria-expanded', o); }
-  btn.addEventListener('click', function () { open(!wrap.classList.contains('cfx-m--open')); });
-  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) open(false); }, true);
+  var menu = document.getElementById('site-menu');
+  var toggle = nav.querySelector('.nav__toggle');
+  var lang = nav.querySelector('.lang-switch');
+  var inMenu = !!(menu && toggle);
+  function applyMode(m, after) {
+    mode = m; localStorage.setItem(KEY, m);
+    window.dispatchEvent(new CustomEvent('bm-cursor-mode', { detail: m }));
+    html.classList.toggle('cfx-on', m !== 'none');
+    wrap.classList.toggle('cfx-m--on', m !== 'none');
+    [].forEach.call(sw.children, function (b) { b.setAttribute('aria-checked', b.dataset.mode === m); });
+    if (after) after(m);
+  }
+  if (inMenu) {
+    wrap.classList.add('cfx-m--in-menu');
+    wrap.appendChild(sw);
+    menu.appendChild(wrap);
+    set = function (m) { applyMode(m); };
+    set(mode);
+    return;
+  }
+  wrap.appendChild(btn); wrap.appendChild(sw);
+  nav.insertBefore(wrap, lang || toggle || null);
+  openPop = function (o) { wrap.classList.toggle('cfx-m--open', o); btn.setAttribute('aria-expanded', o); };
+  btn.addEventListener('click', function () { openPop(!wrap.classList.contains('cfx-m--open')); });
+  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) openPop(false); }, true);
 
   // Rider
   var rider = document.createElement('div'); rider.className = 'cfx-rider'; rider.setAttribute('aria-hidden', 'true');
   var img = document.createElement('img'); img.alt = ''; rider.appendChild(img);
   document.body.appendChild(rider);
-  function set(m) {
-    mode = m; localStorage.setItem(KEY, m);
-    window.dispatchEvent(new CustomEvent('bm-cursor-mode', { detail: m }));
-    html.classList.toggle('cfx-on', m !== 'none');
-    wrap.classList.toggle('cfx-m--on', m !== 'none');
-    btn.innerHTML = ART[m] ? '<img src="' + ART[m].idle + '" alt="">' : OFF;
-    if (ART[m]) { img.src = ART[m].idle; new Image().src = ART[m].aim; }
-    [].forEach.call(sw.children, function (b) { b.setAttribute('aria-checked', b.dataset.mode === m); });
-    cur = goal(); place(cur);
-  }
+  set = function (m) {
+    applyMode(m, function (mm) {
+      btn.innerHTML = ART[mm] ? '<img src="' + ART[mm].idle + '" alt="">' : OFF;
+      if (ART[mm]) { img.src = ART[mm].idle; new Image().src = ART[mm].aim; }
+      cur = goal(); place(cur);
+    });
+  };
   var cur = 0, raf = 0;
   function goal() {
     var top = nav.offsetHeight + 6, bot = 8, h = rider.offsetHeight || 46;
@@ -450,6 +471,7 @@ var BM_DESKTOP = window.matchMedia('(hover:hover) and (pointer:fine)').matches |
     setTimeout(function () { replaying = true; a.click(); replaying = false; }, 430);
   }, true);
 })();
+
 
 // ---- AI Tutor card promo video: click-to-play, native controls once started ----
 // Volume and mute are the visitor's: whatever they set is remembered and reused on resume / in the overlay.

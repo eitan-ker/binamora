@@ -13,8 +13,16 @@
 /* fine static grain over the glow: dithers the 8-bit gradients so dark falloffs never band */
 .bm-bg::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-/* Let the fixed layer show through the section washes (the layer itself is darker than the old gradients' brightest point) */
-.bm-bg-on .film,.bm-bg-on .projects,.bm-bg-on .contact,.bm-bg-on .tutor-hero{background:transparent}
+/* Let the fixed layer show through the section washes. Keep a light dark veil so type and the film still stay readable. */
+.bm-bg-on .film,.bm-bg-on .projects,.bm-bg-on .contact,.bm-bg-on .work,.bm-bg-on .about-contact,.bm-bg-on .footer{background:transparent}
+.bm-bg-on .hero{
+  background:radial-gradient(ellipse 55% 60% at 72% 45%,rgba(99,214,223,.06),transparent 70%),radial-gradient(ellipse 40% 50% at 10% 100%,rgba(214,0,108,.05),transparent 70%),linear-gradient(180deg,rgba(17,18,24,.62),rgba(17,18,24,.38) 42%,rgba(17,18,24,.5));
+}
+.bm-bg-on .tutor-hero{
+  background:radial-gradient(ellipse 70% 60% at 85% 30%,rgba(99,214,223,.1),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 90%,rgba(214,0,108,.06),transparent 70%),linear-gradient(180deg,rgba(17,18,24,.55),rgba(17,18,24,.4));
+}
+/* Soft top wash so the transparent header type stays readable over the glow */
+html.bm-bg-on .nav:not(.nav--solid):not(.nav--open){background:linear-gradient(180deg,rgba(17,18,24,.78),rgba(17,18,24,.28) 70%,transparent);border-color:transparent}
 /* Hero photo and vignette dissolve at the bottom edge into the live background instead of a hard seam */
 .bm-bg-on .hero__bg,.bm-bg-on .hero__vignette{-webkit-mask-image:linear-gradient(#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(#000 0,#000 72%,transparent 100%)}
 

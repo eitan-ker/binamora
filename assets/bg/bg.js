@@ -23,7 +23,7 @@
   var GOLD = [237, 187, 0], AMBER = [214, 126, 30], EMBER = [226, 62, 24], DEEP = [140, 28, 22],
       MAG = [214, 0, 108], CYAN = [0, 136, 176], ICE = [98, 197, 238], DEEPB = [20, 52, 120];
   var PAL = {
-    hero:  { c: [AMBER, EMBER, DEEP], k: .8, dv: 0,   e: [255, 176, 70] },
+    hero:  { c: [AMBER, EMBER, DEEP], k: .85, dv: .7, e: [255, 176, 70] },
     film:  { c: [EMBER, AMBER, DEEP], k: 1,  dv: 1,   e: [255, 120, 40] },
     soon:  { c: [GOLD, AMBER, MAG],   k: .85, dv: .55, e: [255, 188, 70] },
     proj:  { c: [GOLD, CYAN, MAG],    k: .8,  dv: .3,  e: [255, 196, 90] },
@@ -36,15 +36,17 @@
   };
   // Robot mode: the same sections in a cooler tone (cyan/ice glow and embers) with the BinaMora gold kept in the mix
   var PALR = {
-    hero:  { c: [CYAN, ICE, GOLD],    k: .8,  dv: 0,   e: [150, 220, 255] },
+    hero:  { c: [CYAN, ICE, GOLD],    k: .85, dv: .7,  e: [150, 220, 255] },
     film:  { c: [CYAN, ICE, DEEPB],   k: 1,   dv: 1,   e: [120, 210, 255] },
     soon:  { c: [GOLD, CYAN, ICE],    k: .85, dv: .55, e: [255, 214, 120] },
     proj:  { c: [ICE, CYAN, MAG],     k: .8,  dv: .3,  e: [160, 225, 255] },
     cont:  { c: [GOLD, CYAN, DEEPB],  k: .7,  dv: .2,  e: [255, 210, 120] }
   };
+  // Homepage: #film is the hero (Natural Fear). Character stays a hint there so type and the still stay legible,
+  // then strengthens slightly through Selected Work and About / Contact. Do not list both .hero and #film — they are the same node.
   var SECTIONS = tutor
     ? [['.tutor-hero', 't1'], ['#how', 't2'], ['#features', 't3'], ['#faq', 't4'], ['#access', 't5']]
-    : [['.hero', 'hero'], ['#film', 'film'], ['#coming-soon', 'soon'], ['#projects', 'proj'], ['#contact', 'cont']];
+    : [['#film', 'hero'], ['#projects', 'proj'], ['#about', 'cont']];
 
   var stops = [];                       // [{y: centre in document px, p: palette}]
   function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }  // transform-proof (unlike getBoundingClientRect)
@@ -252,10 +254,11 @@
   function updateDevil(dt, prog) {
     if (!ch) { devilBox.op = 0; return; }
     var A = coarse ? .3 : .3;
-    var xc = W * (.5 + A * Math.cos(prog * TAU * 1.5));                        // sweeps across the page as you scroll
+    var dir = (root.getAttribute('dir') === 'rtl' || (doc.body && doc.body.dir === 'rtl')) ? -1 : 1;
+    var xc = W * (.5 + dir * A * Math.cos(prog * TAU * 1.5));                  // start behind the film still (right in LTR, left in RTL)
     var yc = H * .52 + Math.sin(prog * TAU * 2) * H * (coarse ? .14 : .035) - (sv / 6000) * H * .05;
     devilBox.x = xc - devilBox.w / 2; devilBox.y = yc - devilBox.h / 2;
-    var op = cur.dv * (coarse ? .22 + .1 * vs : .18 + .12 * vs);                           // faint at rest, a little stronger when moving
+    var op = cur.dv * (coarse ? .16 + .1 * vs : .26 + .12 * vs);                           // faint at rest, a little stronger when moving
     devilBox.op = cur.dv;
     ch.el.style.opacity = op < .01 ? '0' : op.toFixed(3);
     ch.el.style.transform = 'translate3d(' + devilBox.x.toFixed(1) + 'px,' + devilBox.y.toFixed(1) + 'px,0)';
@@ -353,9 +356,8 @@
 
   // Background follows the header character switch: devil = devil background, robot = robot background (cooler tone), off = none.
   var bgOn = false;
-  // Desktop (hover + fine pointer) modes are disabled for now: background stays off there, whatever is stored.
-  // Flip to true together with DESKTOP_MODES_ENABLED in main.js. Touch devices are unaffected.
-  var DESKTOP_MODES_ENABLED = false;
+  // Keep this in sync with DESKTOP_MODES_ENABLED in main.js.
+  var DESKTOP_MODES_ENABLED = true;
   var desktopOff = !DESKTOP_MODES_ENABLED && (mm('(hover:hover) and (pointer:fine)') || (!mm('(pointer:coarse)') && !navigator.maxTouchPoints && !('ontouchstart' in window)));
   function getMode() { if (desktopOff) return 'none'; try { return localStorage.getItem('bm-cursor') || 'none'; } catch (e) { return 'none'; } }
   function apply(m) {
